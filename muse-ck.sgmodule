@@ -1,0 +1,11 @@
+#!name=Muse Cookie 抓取(叠号导入)
+#!desc=v1：精准抓 muse.ai 与 meta.com 请求头里的完整 Cookie，用于导入「叠号」登录 Muse 并自动识别邮箱。日志分域显示 ck:完整值 @域名，无 cookie 时显示最近一次获取，只存本机、不外发。只读，不改请求。
+#!author=助手
+
+[Script]
+# 精准匹配 Muse 与 Meta 账户中心域名
+# ?r=1 为缓存刷新参数（非版本号），配合 script-update-interval 让更新及时生效
+MuseCK = type=http-request,pattern=^https?://([^/]*\.)?(muse\.ai|meta\.com)(:[0-9]+)?(/|\?),script-path=https://raw.githubusercontent.com/Zoe993/muse-ck-capture/main/muse-ck.js?r=1,script-update-interval=600,requires-body=false
+
+[MITM]
+hostname = %APPEND% *.muse.ai, muse.ai, *.meta.com, meta.com
